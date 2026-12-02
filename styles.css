@@ -53,18 +53,20 @@ dd { margin: .18rem 0 0; }
 .card { overflow: hidden; border: 1px solid var(--line); border-radius: .6rem; background: var(--white); }
 .card-visual { height: 10rem; background: var(--soft); border-bottom: 1px solid var(--line); }
 .photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.mini-chart { display: grid; align-content: center; gap: .55rem; padding: 1.2rem; }
-.mini-chart div { display: grid; grid-template-columns: 6rem 1fr; align-items: center; gap: .5rem; color: var(--muted); font-size: .875rem; }
+.mini-chart { display: grid; align-content: center; gap: .55rem; padding: 1.1rem; }
+.mini-chart figcaption { margin-bottom: .2rem; color: var(--ink); font-size: .875rem; font-weight: 650; }
+.mini-chart div { display: grid; grid-template-columns: 5.15rem minmax(0, 1fr) 4.45rem; align-items: center; gap: .4rem; color: var(--muted); font-size: .875rem; }
+.mini-chart strong { text-align: right; white-space: nowrap; }
 .mini-chart i, .bars i { display: block; height: .75rem; width: var(--value); border-radius: .15rem; background: #235876; }
-.mini-chart div:first-child i, .bars div:first-child i { background: #56817e; }
-.mini-chart small { margin-top: .2rem; color: var(--muted); }
-.mini-metric { display: flex; align-items: center; justify-content: center; gap: .75rem; color: var(--ink); background: #eef0e8; padding: .7rem; }
-.mini-metric strong { font: 500 clamp(2.8rem, 5.1vw, 4.3rem)/1 var(--display); }
-.mini-metric span { font-size: .96rem; line-height: 1.35; }
+.mini-chart div:first-of-type i, .bars div:first-child i { background: #56817e; }
+.mini-workflow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: center; gap: .35rem; padding: .65rem; background: #eef0e8; }
+.mini-workflow span { display: grid; min-height: 3.15rem; align-content: center; padding: .3rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--white); text-align: center; font-size: .875rem; font-weight: 650; line-height: 1.3; }
 .card-body { padding: 1.05rem 1.2rem 1.25rem; }
 .card-body h2, .card-body h3 { font: 500 1.6rem/1.16 var(--display); letter-spacing: -.02em; }
 .card-body h2 a, .card-body h3 a { color: var(--ink); }
-.card-body > p:last-child { margin-top: .6rem; color: var(--muted); }
+.card-body > p:not(.eyebrow) { margin-top: .6rem; color: var(--muted); }
+.card-body .card-result { border-top: 1px solid var(--line); padding-top: .55rem; font-size: .92rem; }
+.card-result strong { color: var(--ink); }
 .page-intro, .resume-intro { padding-block: clamp(2.5rem, 5.5vw, 4.4rem) 2rem; border-bottom: 1px solid var(--line); }
 .page-intro h1, .resume-intro h1 { font-size: clamp(2.7rem, 6vw, 4.8rem); }
 .listing { padding-block: 2rem 4rem; }
@@ -92,6 +94,19 @@ table { width: 100%; border-collapse: collapse; text-align: left; }
 td, th { padding: .4rem .55rem; border-top: 1px solid var(--line); }
 .workflow ol { margin: 0; padding-left: 1.4rem; }
 .workflow li + li { margin-top: .4rem; }
+.workflow-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.workflow-grid section { padding: .9rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--soft); }
+.workflow-grid h3 { margin: 0 0 .5rem; font-size: 1rem; }
+.workflow-grid .route { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-block: .65rem; }
+.route span { display: grid; width: 1.65rem; height: 1.65rem; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--white); color: var(--ink); font-weight: 650; }
+.figure-note { margin-top: .75rem; font-size: .92rem; }
+.resume-contact { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .9rem; margin-top: .85rem; }
+.resume-contact a { overflow-wrap: anywhere; }
+.resume-contact button { background: var(--white); color: var(--ink); font: inherit; cursor: pointer; }
+.resume-contact button:hover { background: var(--soft); }
+.resume-contact button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.resume-contact button[hidden] { display: none; }
+.copy-status { color: var(--muted); font-size: .92rem; }
 .project-links { margin-bottom: 2.3rem; padding-top: 1rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .7rem 1.25rem; font-weight: 650; }
 .resume-body { margin-inline: auto; max-width: 71rem; padding-block: 1.3rem 2.3rem; }
 .resume-body section { padding-block: .8rem; }
@@ -111,11 +126,11 @@ td, th { padding: .4rem .55rem; border-top: 1px solid var(--line); }
   .footer-inner { min-height: 0; display: block; padding-block: 1rem; }
   .footer-inner a { display: block; }
 }
-@media (max-width: 29rem) { .comparison { grid-template-columns: 1fr; } }
+@media (max-width: 29rem) { .comparison, .workflow-grid { grid-template-columns: 1fr; } }
 @page { size: Letter; margin: .58in; }
 @media print {
   body { color: #172630; background: #fff; font-size: 10pt; line-height: 1.35; }
-  .site-header, .site-footer, .skip, .actions { display: none; }
+  .site-header, .site-footer, .skip, .actions, .resume-contact button, .copy-status { display: none; }
   .wrap { width: 100%; }
   .resume-intro { padding: 0 0 .12in; }
   .resume-intro h1 { font-size: 30pt; }

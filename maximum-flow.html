@@ -20,6 +20,22 @@
   <div class="wrap case-layout"><article class="prose">
     <h2>The problem</h2><p>In network flow, each connection has a limit on how much it can carry. Ford–Fulkerson is a standard algorithm that repeatedly finds an available path and sends more flow through it. I wanted to see how two path selection rules would affect runtime.</p>
     <h2>What I implemented and tested</h2><p>Short Pipes uses breadth-first search to find a path with the fewest edges. Fat Pipes uses a heap to identify the greatest available capacity, then uses breadth-first search to select the shortest path that can carry that amount. Both implementations passed the test suite. One edge case checked that the solver returned zero flow when the destination could not be reached from the source.</p>
+    <figure class="workflow path-example" aria-labelledby="path-caption">
+      <figcaption id="path-caption">Example of how the strategies choose their first route</figcaption>
+      <div class="workflow-grid">
+        <section>
+          <h3>Short Pipes</h3>
+          <p class="route" aria-hidden="true"><span>S</span> &rarr; <span>A</span> &rarr; <span>T</span></p>
+          <p>Chooses S through A to T. Two links, up to 2 units of flow.</p>
+        </section>
+        <section>
+          <h3>Fat Pipes</h3>
+          <p class="route" aria-hidden="true"><span>S</span> &rarr; <span>B</span> &rarr; <span>C</span> &rarr; <span>T</span></p>
+          <p>Chooses S through B and C to T. Three links, up to 5 units of flow.</p>
+        </section>
+      </div>
+      <p class="figure-note">In this simplified example, both strategies eventually send 7 units from S to T. They use the two routes in a different order.</p>
+    </figure>
     <h2>How I ran the benchmark</h2>
     <p>At each size, I tested both strategies on the same three generated graphs and ran each solver seven times per graph. I took the median runtime for each graph, then the median across the three graphs. I timed the full solver call with graph generation outside the timer, so the comparison focused on the cost of solving the same inputs.</p>
     <h2>Benchmark results</h2>
@@ -30,7 +46,14 @@
       <table><caption class="sr-only">Median solver runtimes for the largest sparse and dense cases</caption><thead><tr><th scope="col">Graph</th><th scope="col">Short Pipes</th><th scope="col">Fat Pipes</th></tr></thead><tbody><tr><th scope="row">Sparse <span class="graph-size">1,666 vertices, 10,000 edges</span></th><td>0.031 s</td><td>0.056 s</td></tr><tr><th scope="row">Dense <span class="graph-size">200 vertices, 13,266 edges</span></th><td>0.169 s</td><td>1.622 s</td></tr></tbody></table>
     </figure>
     <h2>What the result means</h2><p>On these graphs, the added work of finding the highest-capacity path outweighed any benefit from sending more flow in one step. Short Pipes could find short routes early with breadth-first search. The benchmark gave me a basis for choosing the simpler strategy on similar inputs.</p>
-  </article><aside class="aside"><h2>Project details</h2><dl><dt>Role</dt><dd>Implementation, testing, and benchmarking</dd><dt>Tools</dt><dd>Python, breadth-first search, and a heap</dd><dt>Inputs</dt><dd>Generated sparse and dense graphs at several sizes</dd></dl></aside></div>
+  </article><aside class="aside" aria-labelledby="case-details">
+    <h2 id="case-details">Case study details</h2>
+    <dl>
+      <dt>Context</dt><dd>Individual algorithm implementation and benchmarking</dd>
+      <dt>My role</dt><dd>Implemented, tested, and compared two solvers</dd>
+      <dt>Methods and tools</dt><dd>Python, breadth-first search, and a heap</dd>
+    </dl>
+  </aside></div>
   <div class="wrap"><div class="project-links"><a href="projects.html">All projects</a><a href="reporting-workflow.html">Next project · Weekly Reporting Workflow</a></div></div></main>
   <footer class="site-footer"><div class="wrap footer-inner"><span>Changran Liu · Corvallis, Oregon</span><a href="https://www.linkedin.com/in/changran-liu-296776309/">Connect with Changran on LinkedIn</a></div></footer>
 </body>
