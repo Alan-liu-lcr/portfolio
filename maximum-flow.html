@@ -19,7 +19,7 @@
   <div class="wrap page-intro"><p class="eyebrow">Algorithms and testing · Individual project</p><h1>Maximum Flow in Python</h1><p class="lede">I implemented and benchmarked two ways to find how much a network can carry from a source to a destination.</p></div>
   <div class="wrap case-layout"><article class="prose">
     <h2>The problem</h2><p>In network flow, each connection has a limit on how much it can carry. Ford–Fulkerson is a standard algorithm that repeatedly finds an available path and sends more flow through it. I wanted to see how two path selection rules would affect runtime.</p>
-    <h2>What I implemented and tested</h2><p>Short Pipes uses breadth-first search to find a path with the fewest edges. Fat Pipes uses a heap to identify the greatest available capacity, then uses breadth-first search to select the shortest path that can carry that amount. Both implementations passed the test suite. One edge case checked that the solver returned zero flow when the destination could not be reached from the source.</p>
+    <h2>What I implemented and tested</h2><p>The assignment calls these strategies Short Pipes and Fat Pipes. Short Pipes uses breadth-first search to find a path with the fewest edges. Fat Pipes uses a heap to identify the greatest available capacity, then uses breadth-first search to select the shortest path that can carry that amount. Both implementations passed the test suite. One edge case checked that the solver returned zero flow when the destination could not be reached from the source.</p>
     <figure class="workflow path-example" aria-labelledby="path-caption">
       <figcaption id="path-caption">Example of how the strategies choose their first route</figcaption>
       <div class="workflow-grid">
@@ -39,12 +39,45 @@
     <h2>How I ran the benchmark</h2>
     <p>At each size, I tested both strategies on the same three generated graphs and ran each solver seven times per graph. I took the median runtime for each graph, then the median across the three graphs. I timed the full solver call with graph generation outside the timer, so the comparison focused on the cost of solving the same inputs.</p>
     <h2>Benchmark results</h2>
-    <p>Short Pipes ran faster at every graph size I measured. In the largest sparse case, it took 0.031 seconds compared with 0.056 seconds for Fat Pipes. The gap widened in the largest dense case, where Short Pipes took 0.169 seconds and Fat Pipes took 1.622 seconds.</p>
+    <p>Short Pipes ran faster at all 15 benchmark settings. In the largest sparse case, it took 0.031 seconds compared with 0.056 seconds for Fat Pipes. The gap widened in the largest dense case, where Short Pipes took 0.169 seconds and Fat Pipes took 1.622 seconds.</p>
     <figure class="chart"><figcaption>Median solver runtimes</figcaption>
       <p aria-hidden="true">Bar chart for the largest dense graph</p>
       <div aria-hidden="true" class="bars"><div><span>Short Pipes</span><i style="--value:10.42%"></i><b>0.169 s</b></div><div><span>Fat Pipes</span><i style="--value:100%"></i><b>1.622 s</b></div></div>
       <table><caption class="sr-only">Median solver runtimes for the largest sparse and dense cases</caption><thead><tr><th scope="col">Graph</th><th scope="col">Short Pipes</th><th scope="col">Fat Pipes</th></tr></thead><tbody><tr><th scope="row">Sparse <span class="graph-size">1,666 vertices, 10,000 edges</span></th><td>0.031 s</td><td>0.056 s</td></tr><tr><th scope="row">Dense <span class="graph-size">200 vertices, 13,266 edges</span></th><td>0.169 s</td><td>1.622 s</td></tr></tbody></table>
     </figure>
+    <details class="benchmark-details">
+      <summary>View all 15 benchmark results</summary>
+      <p>Times are in seconds. Each row shows the median of the three per-graph medians.</p>
+      <div class="benchmark-tables">
+        <table>
+          <caption>Sparse graphs</caption>
+          <thead><tr><th scope="col">Vertices</th><th scope="col">Edges</th><th scope="col">Short Pipes (s)</th><th scope="col">Fat Pipes (s)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">166</th><td>1,000</td><td>0.002597</td><td>0.010621</td></tr>
+            <tr><th scope="row">333</th><td>2,000</td><td>0.003947</td><td>0.009770</td></tr>
+            <tr><th scope="row">500</th><td>3,000</td><td>0.013613</td><td>0.037233</td></tr>
+            <tr><th scope="row">666</th><td>4,000</td><td>0.011455</td><td>0.027698</td></tr>
+            <tr><th scope="row">833</th><td>5,000</td><td>0.015895</td><td>0.034202</td></tr>
+            <tr><th scope="row">1,000</th><td>6,000</td><td>0.013188</td><td>0.023351</td></tr>
+            <tr><th scope="row">1,166</th><td>7,000</td><td>0.020726</td><td>0.049141</td></tr>
+            <tr><th scope="row">1,333</th><td>8,000</td><td>0.021621</td><td>0.045634</td></tr>
+            <tr><th scope="row">1,500</th><td>9,000</td><td>0.022659</td><td>0.041246</td></tr>
+            <tr><th scope="row">1,666</th><td>10,000</td><td>0.030762</td><td>0.056160</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <caption>Dense graphs</caption>
+          <thead><tr><th scope="col">Vertices</th><th scope="col">Edges</th><th scope="col">Short Pipes (s)</th><th scope="col">Fat Pipes (s)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">40</th><td>520</td><td>0.001384</td><td>0.010807</td></tr>
+            <tr><th scope="row">80</th><td>2,106</td><td>0.012003</td><td>0.093965</td></tr>
+            <tr><th scope="row">120</th><td>4,760</td><td>0.037039</td><td>0.346344</td></tr>
+            <tr><th scope="row">160</th><td>8,480</td><td>0.075211</td><td>0.786727</td></tr>
+            <tr><th scope="row">200</th><td>13,266</td><td>0.169085</td><td>1.621860</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
     <h2>What the result means</h2><p>On these graphs, the added work of finding the highest-capacity path outweighed any benefit from sending more flow in one step. Short Pipes could find short routes early with breadth-first search. The benchmark gave me a basis for choosing the simpler strategy on similar inputs.</p>
   </article><aside class="aside" aria-labelledby="case-details">
     <h2 id="case-details">Case study details</h2>

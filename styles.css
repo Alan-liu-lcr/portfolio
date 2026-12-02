@@ -81,6 +81,8 @@ dd { margin: .18rem 0 0; }
 .aside h2 { font: 700 1.05rem/1.35 var(--sans); letter-spacing: 0; margin-bottom: .75rem; }
 .aside dt:not(:first-child) { margin-top: .65rem; }
 .aside p + p { margin-top: .4rem; }
+.aside a { overflow-wrap: anywhere; }
+.case-note { font-size: .92rem; }
 .comparison { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; margin-top: 1rem; }
 .comparison figure { border: 1px solid var(--line); border-radius: .4rem; overflow: hidden; background: white; }
 .comparison img { width: 100%; height: auto; }
@@ -149,6 +151,15 @@ td, th { padding: .4rem .55rem; border-top: 1px solid var(--line); }
 .skills-grid > div { padding: 1rem 1.1rem; border-left: 3px solid #829ba6; background: var(--soft); }
 .skills-grid p { margin-top: .5rem; color: var(--muted); }
 .graph-size { display: block; color: var(--muted); font-size: .875rem; font-weight: 400; }
+.benchmark-details { margin-top: 1rem; padding: .85rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--white); }
+.benchmark-details summary { color: var(--blue); cursor: pointer; font-weight: 700; }
+.benchmark-details summary:focus-visible { outline: 3px solid #2e7296; outline-offset: 4px; }
+.benchmark-details p { margin-top: .65rem; }
+.benchmark-tables { display: grid; gap: 1rem; margin-top: .8rem; }
+.benchmark-tables caption { padding-bottom: .35rem; text-align: left; font-weight: 700; }
+.benchmark-tables th, .benchmark-tables td { padding: .4rem clamp(.2rem, 1vw, .55rem); text-align: right; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.benchmark-tables th:first-child { text-align: left; }
+.benchmark-tables td { white-space: nowrap; }
 @media (max-width: 42rem) {
   .skills-grid { grid-template-columns: 1fr; }
 }
